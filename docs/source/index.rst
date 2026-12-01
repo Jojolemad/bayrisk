@@ -8,16 +8,13 @@ Table of Contents
 
 .. toctree::
    :maxdepth: 2
-   :caption: Introduction
 
-   introduction/organization
-   introduction/motivation
+   introduction/introduction
 
 .. toctree::
    :maxdepth: 2
    :caption: Probability basics
 
-   probabilities/basics
    probabilities/bayes
    probabilities/independence
 
