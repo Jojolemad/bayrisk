@@ -115,3 +115,9 @@ def compter(donnees):
     return compteur
 
 
+#calcule de P(variable = etat | parents = parents_vals) a partir de compteur
+def proba(compteur, exemple, variable, etat, parents_vals):
+
+
+#Donne les cpt à partir de la structure du réseau en utilisant fonction proba
+def cpt_from_proba(variable, parents):
