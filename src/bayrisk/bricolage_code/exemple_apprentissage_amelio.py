@@ -34,6 +34,14 @@ def bernoulli(p, etats):
         return etats[0]
     return etats[1]
 
+
+def bernoulli2(cpt, parents):
+    p = cpt.table[parents][0]
+    if random() < p:
+        return cpt.states[0]
+    return cpt.states[1]
+
+
 def non(variable):
     return 1 - variable
 
@@ -71,10 +79,15 @@ cpt_P = CPT(
 ##################
 
 
-nb_echantillons = 10_000
+nb_echantillons = 3
 donnees = []
 for _ in range(nb_echantillons):
-    a = bernoulli(cpt_A.table[()][0], cpt_A.states)
-    h = bernoulli(cpt_H.table[()][0], cpt_H.states)
-    p = bernoulli(cpt_P.table[(a, h)][0], cpt_P.states)
+    #a = bernoulli(cpt_A.table[()][0], cpt_A.states)
+    #h = bernoulli(cpt_H.table[()][0], cpt_H.states)
+    #p = bernoulli(cpt_P.table[(a, h)][0], cpt_P.states)
+    a = bernoulli2(cpt_A, ())
+    h = bernoulli2(cpt_H, ())
+    p = bernoulli2(cpt_P, (a, h))
     donnees.append({"age": a, "antécédents d'hypertension": h, "prééclampsie": p})
+    print(donnees)
+    
