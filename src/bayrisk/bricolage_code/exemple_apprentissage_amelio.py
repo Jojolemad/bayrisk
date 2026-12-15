@@ -29,10 +29,10 @@ class CPT:
 
 
 
-def bernoulli(p):
+def bernoulli(p, etats):
     if random() < p:
-        return 1
-    return 0
+        return etats[0]
+    return etats[1]
 
 def non(variable):
     return 1 - variable
@@ -74,7 +74,7 @@ cpt_P = CPT(
 nb_echantillons = 10_000
 donnees = []
 for _ in range(nb_echantillons):
-    a = bernoulli(cpt_A.table[()][0])
-    h = bernoulli(cpt_H.table[()][0])
-    p = bernoulli(cpt_P.table[(a, h)][0])
+    a = bernoulli(cpt_A.table[()][0], cpt_A.states)
+    h = bernoulli(cpt_H.table[()][0], cpt_H.states)
+    p = bernoulli(cpt_P.table[(a, h)][0], cpt_P.states)
     donnees.append({"age": a, "antécédents d'hypertension": h, "prééclampsie": p})
