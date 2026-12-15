@@ -60,6 +60,8 @@ for donnee in donnees:
     else:
         tas_11.append(b)
 
+print(tas_00)
+
 p_B1_given_AC_appris = {
     (0, 0): sum(tas_00) / len(tas_00),
     (0, 1): sum(tas_01) / len(tas_01),

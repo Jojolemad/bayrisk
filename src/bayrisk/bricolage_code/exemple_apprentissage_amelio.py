@@ -1,0 +1,80 @@
+# idem qu'exemple_apprentissage.py mais avec l'exemple A -> P <- H avec : - A = Age
+#                                                                        - P = patiente atteinte de prééclampsie
+#                                                                        - H = antécédents d'hypertension            
+#
+
+
+
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from random import random
+
+type State = str
+type Node = str
+type ParentConfig = tuple[State, ...]
+
+
+@dataclass(frozen=True)
+class CPT:
+    """CPT pour une variable avec donc : 
+        states: états possibles du noeud.
+        parent_states : états possible pour chaque parent 
+        table : dictionnaire qui donne pour chaque config de parents la probabilité
+    """
+    states: tuple[State, ...]
+    parent_states: tuple[tuple[State, ...], ...]
+    table: Mapping[ParentConfig, Sequence[float]]
+
+
+
+
+
+def bernoulli(p):
+    if random() < p:
+        return 1
+    return 0
+
+def non(variable):
+    return 1 - variable
+
+
+##################
+
+#Definition des CPT 
+#  A -> P <- H 
+
+#age supérieur à 35 ans : 0.6    
+cpt_A = CPT(
+    states=(">35", "<=35"),
+    parent_states=(),
+    table={(): (0.6, 0.4)},
+)
+# présence d'antécédents d'hypertension : 0.1
+cpt_H = CPT(
+    states=("present", "absent"),
+    parent_states=(),
+    table={(): (0.1, 0.9)},
+)
+#patiente atteinte de prééclampsie :
+cpt_P = CPT(
+    states=("atteinte", "non atteinte"),
+    parent_states=(cpt_A.states, cpt_H.states),
+    table={(">35", "present"): (0.8, 0.2),
+            (">35", "absent"): (0.3, 0.7),
+            ("<=35", "present"): (0.6, 0.4),
+            ("<=35", "absent"): (0.1, 0.9)},
+)
+
+
+
+#générer un set de données :  
+##################
+
+
+nb_echantillons = 10_000
+donnees = []
+for _ in range(nb_echantillons):
+    a = bernoulli(cpt_A.table[()][0])
+    h = bernoulli(cpt_H.table[()][0])
+    p = bernoulli(cpt_P.table[(a, h)][0])
+    donnees.append({"age": a, "antécédents d'hypertension": h, "prééclampsie": p})
