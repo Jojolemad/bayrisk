@@ -175,20 +175,25 @@ def table_from_var_and_donnee(donnees, variable, parents):
     parent_states_combinations = [()]
     #parents_states : (('>35', '<=35'), ('present', 'absent'))
 
-    for parent_states in parents_states: 
-        new_combinations = []         #parent_states = (('>35', '<=35') ...
+    for parent_states in parents_states:    #parent_states = (('>35', '<=35') ...
+        new_combinations = []      
         for parent_state in parent_states:        # parent_state = '>35' ...
-            for combination in parent_states_combinations:
+            for combination in parent_states_combinations: 
                 new_combination = combination + (parent_state,)
                 new_combinations.append(new_combination)
         parent_states_combinations = new_combinations       # parent_states_combinations = [('>35', 'present'), ('>35', 'absent'), ....
 
 
     table = {}
+    compteur = compter(donnees)
+    states = states_from_var_and_donnee(donnees, variable)
     for parent_config in parent_states_combinations:
-        table[parent_config] = []
-        print(parent_states_combinations)
-        #print(table)
+        table[parent_config] = [
+            tuple(proba(compteur, ordre1, variable, etat, parent_config, parents)
+            for etat in states )
+            ]
+    print(table)
+
 
 table_from_var_and_donnee(donnees, "prééclampsie", parents)
 
