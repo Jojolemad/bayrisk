@@ -79,7 +79,7 @@ cpt_P = CPT(
 ##################
 
 
-nb_echantillons = 3
+nb_echantillons = 1000
 donnees = []
 for _ in range(nb_echantillons):
     #a = bernoulli(cpt_A.table[()][0], cpt_A.states)
