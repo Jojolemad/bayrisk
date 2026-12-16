@@ -158,3 +158,7 @@ def cpt_from_proba(donnees, parents):
     cpts = {}
     for variable, liste_parents in parents.items():
         states = states_from_var_and_donnee(donnees, variable)
+        parent_states = 
+        table = {}
+        cpts[variable] = CPT(states=states, parent_states=parent_states, table=table)
+    return cpts
