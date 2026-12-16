@@ -90,6 +90,7 @@ for _ in range(nb_echantillons):
     p = bernoulli2(cpt_P, (a, h))
     donnees.append({"age": a, "antécédents d'hypertension": h, "prééclampsie": p})
     # print(donnees)
+ordre1 = tuple(donnees[0].keys())
 
 
 #Apprentissage 
@@ -134,6 +135,8 @@ def proba(compteur, ordre, variable, etat, parents_vals, parents):
             if config[indice_variable] == etat:
                 num = num + n_apparitions
     return num / den if den > 0 else 0
+
+print(proba(compter(donnees), ordre1, variable = "age", etat = ">35", parents_vals = (), parents = parents))
 
 
 #Donne les cpt à partir de la structure du réseau en utilisant fonction proba
