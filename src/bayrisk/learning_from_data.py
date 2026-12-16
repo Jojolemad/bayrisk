@@ -153,15 +153,50 @@ def states_from_var_and_donnee(donnees, variable):
         return states
 
 def parent_states_from_var_and_donnee(donnees, variable, parents):
-    
+    '''retourne par exemple (('>35', '<=35'), ('present', 'absent')) pour "préclampsie"'''
+    liste_parents = parents[variable]
+    resultat = []
+    for parent in liste_parents:
+        parent_states = states_from_var_and_donnee(donnees, parent)
+        resultat.append(parent_states)
+    return tuple(resultat)
+
+
 def table_from_var_and_donnee(donnees, variable, parents):
+    ''' objectif : retourner par exemple :
+    table_from_var_and_donnee(donnees, "prééclampsie", parents)
+    table={(">35", "present"): (0.8, 0.2),
+            (">35", "absent"): (0.3, 0.7),
+            ("<=35", "present"): (0.6, 0.4),
+            ("<=35", "absent"): (0.1, 0.9)},
+            '''
+    liste_parents = parents[variable]
+    parents_states = parent_states_from_var_and_donnee(donnees, variable, parents)
+    parent_states_combinations = [()]
+    #parents_states : (('>35', '<=35'), ('present', 'absent'))
+
+    for parent_states in parents_states:          #parent_states = (('>35', '<=35') ...
+        for parent_state in parent_states:        # parent_state = '>35' ...
+            new_combinations = []
+            for combination in parent_states_combinations:
+                new_combination = combination + (parent_state,)
+                new_combinations.append(new_combination)
+            parent_states_combinations = new_combinations       # parent_states_combinations = [('>35', 'present'), ('>35', 'absent'), ....
+
+
+    table = {}
+    for parent_config in parent_states_combinations:
+        
+
+
+
 
 def cpt_from_proba(donnees, parents):
     compteur = compter(donnees)
     cpts = {}
     for variable, liste_parents in parents.items():
         states = states_from_var_and_donnee(donnees, variable)
-        parent_states = 
-        table = {}
+        parent_states = parent_states_from_var_and_donnee(donnees, variable, parents)
+        table = 
         cpts[variable] = CPT(states=states, parent_states=parent_states, table=table)
     return cpts
