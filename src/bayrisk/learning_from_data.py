@@ -199,12 +199,12 @@ table_from_var_and_donnee(donnees, "prééclampsie", parents)
 
 
 
-# def cpt_from_proba(donnees, parents):
-#     compteur = compter(donnees)
-#     cpts = {}
-#     for variable, liste_parents in parents.items():
-#         states = states_from_var_and_donnee(donnees, variable)
-#         parent_states = parent_states_from_var_and_donnee(donnees, variable, parents)
-#         table = 
-#         cpts[variable] = CPT(states=states, parent_states=parent_states, table=table)
-#     return cpts
+def cpt_from_proba(donnees, parents):
+    compteur = compter(donnees)
+    cpts = {}
+    for variable, liste_parents in parents.items():
+        states = states_from_var_and_donnee(donnees, variable)
+        parent_states = parent_states_from_var_and_donnee(donnees, variable, parents)
+        table = table_from_var_and_donnee(donnees, variable, parents)
+        cpts[variable] = CPT(states=states, parent_states=parent_states, table=table)
+    return cpts
