@@ -14,7 +14,7 @@ type Node = str
 type ParentConfig = tuple[State, ...]
 
 
-@dataclass(frozen=True)
+@dataclass
 class CPT:
     """CPT pour une variable avec donc : 
         states: états possibles du noeud.
