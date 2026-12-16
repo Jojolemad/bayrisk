@@ -152,6 +152,9 @@ def states_from_var_and_donnee(donnees, variable):
         states = tuple(states)
         return states
 
+def parent_states_from_var_and_donnee(donnees, variable, parents):
+    
+def table_from_var_and_donnee(donnees, variable, parents):
 
 def cpt_from_proba(donnees, parents):
     compteur = compter(donnees)
