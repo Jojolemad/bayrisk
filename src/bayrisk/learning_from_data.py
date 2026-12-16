@@ -79,7 +79,7 @@ cpt_P = CPT(
 ##################
 
 
-nb_echantillons = 1000
+nb_echantillons = 10_000
 donnees = []
 for _ in range(nb_echantillons):
     #a = bernoulli(cpt_A.table[()][0], cpt_A.states)
@@ -136,7 +136,7 @@ def proba(compteur, ordre, variable, etat, parents_vals, parents):
                 num = num + n_apparitions
     return num / den if den > 0 else 0
 
-print(proba(compter(donnees), ordre1, variable = "age", etat = ">35", parents_vals = (), parents = parents))
+# print(proba(compter(donnees), ordre1, variable = "age", etat = ">35", parents_vals = (), parents = parents))
 
 
 #Donne les cpt à partir de la structure du réseau en utilisant fonction proba
