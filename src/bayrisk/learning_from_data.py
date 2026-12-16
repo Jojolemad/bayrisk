@@ -9,9 +9,9 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from random import random
 
-type State = str
-type Node = str
-type ParentConfig = tuple[State, ...]
+type State = str #etats possibles d'une variable
+type Node = str #nom d'une variable
+type ParentConfig = tuple[State, ...] #configuration des parents : ('>35', 'present') par ex.
 
 
 @dataclass
@@ -21,20 +21,20 @@ class CPT:
         parent_states : états possible pour chaque parent 
         table : dictionnaire qui donne pour chaque config de parents la probabilité
     """
-    states: tuple[State, ...]
-    parent_states: tuple[tuple[State, ...], ...]
-    table: Mapping[ParentConfig, Sequence[float]]
+    states: tuple[State, ...] #états de la variables
+    parent_states: tuple[tuple[State, ...], ...] #états respectifs possibles des parents
+    table: Mapping[ParentConfig, Sequence[float]] #dictionnaire qui donne les probas pour chaque config de parents
 
 
 
 
 
-def bernoulli(p, etats):
-    if random() < p:
-        return etats[0]
-    return etats[1]
+# def bernoulli(p, etats):
+#     if random() < p:
+#         return etats[0]
+#     return etats[1]
 
-
+#retourne un état en fonction de la config des parents et de la CPT de la var
 def bernoulli2(cpt, parents):
     p = cpt.table[parents][0]
     if random() < p:
@@ -42,8 +42,8 @@ def bernoulli2(cpt, parents):
     return cpt.states[1]
 
 
-def non(variable):
-    return 1 - variable
+# def non(variable):
+#     return 1 - variable
 
 
 ##################
@@ -90,7 +90,6 @@ for _ in range(nb_echantillons):
     p = bernoulli2(cpt_P, (a, h))
     donnees.append({"age": a, "antécédents d'hypertension": h, "prééclampsie": p})
     # print(donnees)
-ordre1 = tuple(donnees[0].keys())
 
 
 #Apprentissage 
@@ -103,6 +102,10 @@ parents = {
     "antécédents d'hypertension": (),
     "prééclampsie": ("age", "antécédents d'hypertension"),
 }
+
+#pour la suite pour permettre de retrouver l'ordre dans lequel les variables apparaissent
+ordre1 = tuple(donnees[0].keys())
+
 
 #compter les lignes pour chaque variable et chaque configuration de parents: 
 def compter(donnees):
