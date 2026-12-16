@@ -200,9 +200,9 @@ table_from_var_and_donnee(donnees, "prééclampsie", parents)
 
 
 def cpt_from_proba(donnees, parents):
-    compteur = compter(donnees)
+    #compteur = compter(donnees)
     cpts = {}
-    for variable, liste_parents in parents.items():
+    for variable in parents:
         states = states_from_var_and_donnee(donnees, variable)
         parent_states = parent_states_from_var_and_donnee(donnees, variable, parents)
         table = table_from_var_and_donnee(donnees, variable, parents)
