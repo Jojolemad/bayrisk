@@ -89,7 +89,7 @@ for _ in range(nb_echantillons):
     h = bernoulli2(cpt_H, ())
     p = bernoulli2(cpt_P, (a, h))
     donnees.append({"age": a, "antécédents d'hypertension": h, "prééclampsie": p})
-    print(donnees)
+    # print(donnees)
 
 
 #Apprentissage 
@@ -114,10 +114,28 @@ def compter(donnees):
             compteur[cle] = 1
     return compteur
 
+# .index() renvoie la position (l'indice) de la première occurrence d'un élément dans une liste en commençant à 0
 
 #calcule de P(variable = etat | parents = parents_vals) a partir de compteur
-def proba(compteur, exemple, variable, etat, parents_vals):
+def proba(compteur, ordre, variable, etat, parents_vals, parents):
+    liste_parents = parents[variable]
+    num = 0
+    den = 0
+    for config, n_apparitions in compteur.items():
+        # verifier que la configuration des parents pour la config actuelle correspond à parents_vals
+        parents_vals_ok = True
+        for k in range(len(liste_parents)):
+            indice_parent_k = ordre.index(liste_parents[k])
+            if config[indice_parent_k] != parents_vals[k]:
+                parents_vals_ok = False
+        if parents_vals_ok == True:
+            den = den + n_apparitions
+            indice_variable = ordre.index(variable)
+            if config[indice_variable] == etat:
+                num = num + n_apparitions
+    return num / den if den > 0 else 0
 
 
 #Donne les cpt à partir de la structure du réseau en utilisant fonction proba
-def cpt_from_proba(variable, parents):
+# def cpt_from_proba(variable, parents):
+
