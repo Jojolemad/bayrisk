@@ -170,7 +170,7 @@ def table_from_var_and_donnee(donnees, variable, parents):
             ("<=35", "present"): (0.6, 0.4),
             ("<=35", "absent"): (0.1, 0.9)},
             '''
-    liste_parents = parents[variable]
+    #liste_parents = parents[variable]
     parents_states = parent_states_from_var_and_donnee(donnees, variable, parents)
     parent_states_combinations = [()]
     #parents_states : (('>35', '<=35'), ('present', 'absent'))
@@ -192,8 +192,8 @@ def table_from_var_and_donnee(donnees, variable, parents):
             tuple(proba(compteur, ordre1, variable, etat, parent_config, parents)
             for etat in states )
             ]
-    print(table)
-
+    # print(table)
+    return table
 
 table_from_var_and_donnee(donnees, "prééclampsie", parents)
 
@@ -208,3 +208,6 @@ def cpt_from_proba(donnees, parents):
         table = table_from_var_and_donnee(donnees, variable, parents)
         cpts[variable] = CPT(states=states, parent_states=parent_states, table=table)
     return cpts
+
+
+print(cpt_from_proba(donnees, parents))
