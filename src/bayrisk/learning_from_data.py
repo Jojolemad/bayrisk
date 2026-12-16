@@ -140,4 +140,21 @@ print(proba(compter(donnees), ordre1, variable = "age", etat = ">35", parents_va
 
 
 #Donne les cpt à partir de la structure du réseau en utilisant fonction proba
-# def cpt_from_proba(variable, parents):
+
+
+
+def states_from_var_and_donnee(donnees, variable):
+        states = []
+        for ligne in donnees:
+            valeur = ligne[variable]
+            if valeur not in states:
+                states.append(valeur)
+        states = tuple(states)
+        return states
+
+
+def cpt_from_proba(donnees, parents):
+    compteur = compter(donnees)
+    cpts = {}
+    for variable, liste_parents in parents.items():
+        states = states_from_var_and_donnee(donnees, variable)
