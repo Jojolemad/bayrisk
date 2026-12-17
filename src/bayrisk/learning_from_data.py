@@ -41,7 +41,11 @@ def bernoulli2(cpt, parents):
         return cpt.states[0]
     return cpt.states[1]
 
+ # def random_state_from_cpt(cpt, parents):
 
+
+
+ 
 # def non(variable):
 #     return 1 - variable
 
