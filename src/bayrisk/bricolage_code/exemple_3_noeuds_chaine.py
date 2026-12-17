@@ -35,12 +35,14 @@ def p_C(c, b):
         return p_C1_given_B[b]
     return non(p_C1_given_B[b])
 
-    
+   
 #init
 B = bernoulli(p_B(1, A))
 C = bernoulli(p_C(1, B))
 etat = {"B": B, "C": C}
 
+# Le voisinage de Markov de B est {A, C} (son parent A et son enfant C).
+#P (B=b | A, C=c) proportionel à  P(B=b | A) × P(C=c | B=b)
 
 def resampler_B(etat):
     poids_B0 = p_B(0, A) * p_C(etat["C"], 0)
